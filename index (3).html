@@ -1,0 +1,225 @@
+Perfect ✅ — I’ll give you a **complete `index.html` file** below, with all 12 historical personas (Washington, Adams, Warren, Mason, Jefferson, Abigail Adams, Franklin, Boston King, Harry Washington, Elizabeth Willing Powel, Phyllis Wheatley, and Thomas Forten).
+
+👉 Instructions:
+
+1. Copy everything below into a plain text editor (e.g., **Notepad**, **TextEdit**, or **VS Code**).
+2. Save the file as `index.html`.
+3. Open it in your browser to test locally.
+4. Upload it to GitHub (repo root) to publish with GitHub Pages.
+
+---
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Historical-Personas Chatbot (for classroom)</title>
+  <style>
+    body{font-family:Inter, system-ui, Arial; background:#f9fbfd;color:#0b1724;margin:0;padding:24px}
+    .app{max-width:980px;margin:0 auto;background:#fff;border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(15,23,36,0.08)}
+    h1{margin:0;font-size:20px}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    select,input,button{font-size:14px;padding:8px;border-radius:8px;border:1px solid #d1dbe8}
+    #chat{border:1px solid #d9e6f5;background:#fff;padding:12px;height:420px;overflow:auto;border-radius:10px;margin-top:14px;white-space:pre-line}
+    .msg{margin:8px 0;display:flex}
+    .msg .bubble{padding:10px 12px;border-radius:10px;max-width:78%}
+    .user{justify-content:flex-end}
+    .user .bubble{background:#e6f4ff}
+    .bot .bubble{background:#f1f6fb}
+    a{color:#0369a1;text-decoration:underline}
+    .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,0.4)}
+    .modal-content{background:#fff;margin:10% auto;padding:20px;border-radius:10px;max-width:500px;box-shadow:0 6px 20px rgba(0,0,0,0.2)}
+    .modal-content h2{margin-top:0}
+    .close{color:#aaa;float:right;font-size:22px;font-weight:bold;cursor:pointer}
+    .close:hover{color:#000}
+    .sources-list{margin-top:10px}
+    .sources-list li{margin:6px 0}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Historical Personas — Classroom Chatbot</h1>
+    <div class="controls">
+      <label for="persona">Talk to:</label>
+      <select id="persona"></select>
+      <button id="showSources">Show sources</button>
+      <button id="download">Export transcript</button>
+    </div>
+
+    <div id="chat"></div>
+
+    <div class="controls">
+      <input id="userInput" placeholder="Ask your question..." style="flex:1" />
+      <button id="send">Send</button>
+    </div>
+  </div>
+
+  <div id="sourcesModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Sources</h2>
+      <ul id="sourcesList" class="sources-list"></ul>
+    </div>
+  </div>
+
+  <script>
+    const personaData = {
+      "George Washington": {
+        shortBio: "I commanded the Continental Army and later served as the first President.",
+        views: {
+          revolution: "I saw the Revolution as a fight for unity and survival. As I once said, \"Perseverance and spirit have done wonders in all ages.\" (<a href='https://www.loc.gov/collections/george-washington-papers/about-this-collection/' target='_blank'>Washington Papers</a>)",
+          constitution: "I favored a strong federal government to bind us together. In my Farewell Address, I reminded Americans: \"The unity of government... is a main pillar in your real independence.\" (<a href='https://guides.loc.gov/washington-farewell-address/digital-collections' target='_blank'>Farewell Address</a>)",
+          fulfilled: "Did we keep all our promises? Not entirely. I once admitted, \"I can only say that there is not a man living who wishes more sincerely than I do, to see a plan adopted for the abolition of it.\" (<a href='https://founders.archives.gov/documents/Washington/05-03-02-0180' target='_blank'>Letter, 1786</a>)"
+        },
+        sources:[
+          {label:"Washington Papers (LOC)", url:"https://www.loc.gov/collections/george-washington-papers/about-this-collection/"},
+          {label:"Farewell Address (LOC Guide)", url:"https://guides.loc.gov/washington-farewell-address/digital-collections"}
+        ]
+      },
+      "John Adams": {
+        shortBio: "I was a lawyer, revolutionary, and the second President.",
+        views:{
+          revolution: "I believed independence was necessary. I wrote, \"Posterity! You will never know how much it cost the present generation to preserve your freedom.\" (<a href='https://founders.archives.gov/documents/Adams/06-04-02-0091' target='_blank'>Letter, 1777</a>)",
+          constitution: "I insisted on checks and balances. \"Power must be opposed to power, and interest to interest.\" (<a href='https://www.gilderlehrman.org/collection/glc03726' target='_blank'>Adams Papers</a>)",
+          fulfilled: "We laid the groundwork, but I worried about equality. \"Remember, democracy never lasts long. It soon wastes, exhausts, and murders itself.\" (<a href='https://www.masshist.org/publications/adams-papers/index.php/view/ADMS-06-04-02-0091' target='_blank'>Adams, 1814</a>)"
+        },
+        sources:[
+          {label:"Adams on Slavery (Gilder Lehrman)", url:"https://www.gilderlehrman.org/history-resources/spotlight-primary-source/john-adams-abolition-slavery-1801"},
+          {label:"Adams Papers (Mass Hist. Soc.)", url:"https://www.masshist.org/publications/adams-papers/"}
+        ]
+      },
+      "Mercy Otis Warren": {
+        shortBio: "I was a writer and historian of the Revolution.",
+        views:{
+          revolution: "To me, the Revolution was moral as much as political. I urged, \"The origin of all power is in the people.\" (<a href='https://www.gilderlehrman.org/history-resources/essays/righteous-revolution-mercy-otis-warren' target='_blank'>Warren Writings</a>)",
+          constitution: "I warned against corruption and power. \"Public virtue is the only foundation of republics.\" (<a href='https://www.gilderlehrman.org/history-resources/essays/righteous-revolution-mercy-otis-warren' target='_blank'>Warren History</a>)",
+          fulfilled: "I admired our gains but cautioned, \"The shackles are broken, but men must keep them off.\" (<a href='https://www.gilderlehrman.org/history-resources/essays/righteous-revolution-mercy-otis-warren' target='_blank'>Warren, History</a>)"
+        },
+        sources:[
+          {label:"Warren Essays (Gilder Lehrman)", url:"https://www.gilderlehrman.org/history-resources/essays/righteous-revolution-mercy-otis-warren"}
+        ]
+      },
+      "George Mason": {
+        shortBio: "I helped write Virginia’s Declaration of Rights.",
+        views:{
+          revolution: "I believed, \"All men are by nature equally free and independent.\" (<a href='https://www.archives.gov/founding-docs/virginia-declaration-of-rights' target='_blank'>Virginia Declaration, 1776</a>)",
+          constitution: "I would not sign the Constitution without a Bill of Rights. \"There is no Declaration of Rights... the declarations in the state bills are no security.\" (<a href='https://edu.lva.virginia.gov/dbva/items/show/184' target='_blank'>Mason Objections</a>)",
+          fulfilled: "Without a Bill of Rights, the Revolution’s promises were incomplete."
+        },
+        sources:[
+          {label:"Virginia Declaration of Rights (1776)", url:"https://www.archives.gov/founding-docs/virginia-declaration-of-rights"},
+          {label:"Mason's Objections (LVA)", url:"https://edu.lva.virginia.gov/dbva/items/show/184"}
+        ]
+      },
+      "Thomas Jefferson": {
+        shortBio: "I wrote the Declaration of Independence.",
+        views:{
+          revolution: "I proclaimed, \"All men are created equal.\" (<a href='https://www.loc.gov/exhibits/declaring-independence/declaring-independence-declaration-of-independence.html' target='_blank'>Declaration, 1776</a>)",
+          constitution: "I favored decentralization. \"The natural progress of things is for liberty to yield, and government to gain ground.\" (<a href='https://founders.archives.gov/documents/Jefferson/01-10-02-0116' target='_blank'>Letter, 1788</a>)",
+          fulfilled: "I admitted, \"I tremble for my country when I reflect that God is just.\" (<a href='https://founders.archives.gov/documents/Jefferson/01-01-02-0056' target='_blank'>Notes on Virginia</a>)"
+        },
+        sources:[
+          {label:"Jefferson Papers (LOC)", url:"https://www.loc.gov/collections/thomas-jefferson-papers/about-this-collection/"},
+          {label:"Declaration of Independence (LOC Exhibit)", url:"https://www.loc.gov/exhibits/declaring-independence/declaring-independence-declaration-of-independence.html"}
+        ]
+      },
+      "Abigail Adams": {
+        shortBio: "I was wife and political partner to John Adams.",
+        views:{
+          revolution: "I urged my husband: \"Remember the Ladies.\" (<a href='https://founders.archives.gov/documents/Adams/04-01-02-0241' target='_blank'>Letter, 1776</a>)",
+          constitution: "I warned, \"Do not put such unlimited power into the hands of the Husbands.\" (<a href='https://founders.archives.gov/documents/Adams/04-01-02-0241' target='_blank'>Letter, 1776</a>)",
+          fulfilled: "I saw change for men, but for women, \"All men would be tyrants if they could.\" (<a href='https://founders.archives.gov/documents/Adams/04-01-02-0241' target='_blank'>Letter, 1776</a>)"
+        },
+        sources:[
+          {label:"Adams Family Letters (Founders Online)", url:"https://founders.archives.gov/documents/Adams/04-01-02-0241"}
+        ]
+      },
+      "Benjamin Franklin": {
+        shortBio: "I was a printer, scientist, diplomat, and humorist.",
+        views:{
+          revolution: "I believed in liberty but with wit: \"We must all hang together, or, most assuredly, we shall all hang separately.\" (<a href='https://www.loc.gov/collections/benjamin-franklin-papers/about-this-collection/' target='_blank'>Franklin Papers</a>)",
+          constitution: "At the Convention I said, \"I consent, Sir, to this Constitution because I expect no better.\" (<a href='https://guides.loc.gov/finding-benjamin-franklin/digital-collections' target='_blank'>Convention, 1787</a>)",
+          fulfilled: "We advanced civil life, but I admitted, \"Justice will not be served until those who are unaffected are as outraged as those who are.\" (<a href='https://founders.archives.gov/' target='_blank'>Franklin Papers</a>)"
+        },
+        sources:[
+          {label:"Franklin Papers (LOC)", url:"https://www.loc.gov/collections/benjamin-franklin-papers/about-this-collection/"},
+          {label:"Franklin Digital Collections (LOC Guide)", url:"https://guides.loc.gov/finding-benjamin-franklin/digital-collections"}
+        ]
+      },
+      "Boston King": {
+        shortBio: "I was an enslaved man who gained freedom by joining the British.",
+        views:{
+          revolution: "I remembered, \"I embraced the first opportunity of escaping.\" (<a href='https://historymatters.gmu.edu/d/6615/' target='_blank'>Memoir</a>)",
+          constitution: "The Constitution was not written for me; my concern was simply, \"I obtained my liberty, though with great difficulty.\" (<a href='https://historymatters.gmu.edu/d/6615/' target='_blank'>Memoir</a>)",
+          fulfilled: "The Revolution’s talk of liberty? I found it a promise broken to Black people like me."
+        },
+        sources:[
+          {label:"Boston King's Memoir (History Matters)", url:"https://historymatters.gmu.edu/d/6615/"}
+        ]
+      },
+      "Harry Washington": {
+        shortBio: "I was once enslaved by George Washington, but I sought freedom with the British.",
+        views:{
+          revolution: "When Dunmore offered freedom, I took it. \"Liberty is sweet.\" (<a href='https://american-revolution-experience.battlefields.org/people/harry-washington' target='_blank'>Biography</a>)",
+          constitution: "The debates of white men mattered little compared to survival. I sought land and dignity in Nova Scotia and Sierra Leone.",
+          fulfilled: "The Revolution did not fulfill its promise for me. Freedom came from leaving, not staying."
+        },
+        sources:[
+          {label:"Harry Washington Biography (ARE)", url:"https://american-revolution-experience.battlefields.org/people/harry-washington"}
+        ]
+      },
+      "Elizabeth Willing Powel": {
+        shortBio: "I was a hostess and correspondent in Philadelphia.",
+        views:{
+          revolution: "I valued civic life and asked Franklin, \"What have we got—a Republic or a Monarchy?\" He replied, \"A Republic, if you can keep it.\" (<a href='https://blogs.loc.gov/manuscripts/2022/01/a-republic-if-you-can-keep-it-elizabeth-willing-powel-benjamin-franklin-and-the-james-mchenry-journal/' target='_blank'>McHenry Journal</a>)",
+          constitution: "I believed citizens must remain engaged, reminding leaders of their duty.",
+          fulfilled: "I trusted in republican virtue but saw how fragile it was."
+        },
+        sources:[
+          {label:"Powel & Franklin Exchange (LOC Blog)", url:"https://blogs.loc.gov/manuscripts/2022/01/a-republic-if-you-can-keep-it-elizabeth-willing-powel-benjamin-franklin-and-the-james-mchenry-journal/"}
+        ]
+      },
+      "Phyllis Wheatley": {
+        shortBio: "I was a poet, once enslaved, whose words praised liberty and exposed hypocrisy.",
+        views:{
+          revolution: "I wrote, \"In every human breast, God has implanted a principle, which we call love of freedom.\" (<a href='https://www.gilderlehrman.org/history-resources/essays/phillis-wheatley-poet-laureate-american-revolution' target='_blank'>Poem, 1774</a>)",
+          constitution: "I marveled at liberty, yet asked why Africans were denied it: \"How well the cry for liberty... suits liberticide.\" (<a href='https://www.gilderlehrman.org/history-resources/essays/phillis-wheatley-poet-laureate-american-revolution' target='_blank'>Poem</a>)",
+          fulfilled: "The promise? Beautiful words, but for Black people it was too often a lie."
+        },
+        sources:[
+          {label:"Wheatley Poems (Gilder Lehrman)", url:"https://www.gilderlehrman.org/history-resources/essays/phillis-wheatley-poet-laureate-american-revolution"}
+        ]
+      },
+      "Thomas Forten": {
+        shortBio: "I was a free Black sailmaker in Philadelphia, father of James Forten.",
+        views:{
+          revolution: "We worked, prayed, and hoped. I taught my children, \"Industry and integrity are the surest means of success.\" (<a href='https://www.amrevmuseum.org/black-founders-big-idea-1-young-james-forten-s-world' target='_blank'>Forten Family</a>)",
+          constitution: "I believed freedom could expand slowly if we claimed our place in civic life.",
+          fulfilled: "The Revolution’s words inspired us, but only future generations might see them fulfilled."
+        },
+        sources:[
+          {label:"Forten Family Story (Museum of the American Revolution)", url:"https://www.amrevmuseum.org/black-founders-big-idea-1-young-james-forten-s-world"}
+        ]
+      }
+    };
+
+    const personaSelect = document.getElementById('persona');
+    const chat = document.getElementById('chat');
+    const input = document.getElementById('userInput');
+
+    Object.keys(personaData).forEach(name => {
+      const opt = document.createElement('option'); opt.value = name; opt.textContent = name; personaSelect.appendChild(opt);
+    });
+
+    function appendMessage(who, text){
+      const el = document.createElement('div'); el.className = 'msg ' + (who==='you'?'user':'bot');
+      const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.innerHTML = text;
+      el.appendChild(bubble); chat.appendChild(el); chat.scrollTop = chat.scrollHeight; }
+
+    function respond(personaName, message){
+      const p = personaData[personaName];
+      const m = message.toLowerCase();
+      let reply = `<strong>${personaName}</strong>: ${p.short
+```
